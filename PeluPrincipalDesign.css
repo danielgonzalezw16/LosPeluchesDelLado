@@ -27,7 +27,7 @@ body{
   background: transparent;
   border: none;
   padding: 0;
-  margin: 0;
+  margin-right: 0;
   position: static;
   z-index: 2;
 }
@@ -489,8 +489,18 @@ footer{
     padding: 40px 0;   /* espacio arriba y abajo */
 }
 .titulo h1 {
-    color: white;
-    margin: 0;
+  font-family: "Sniglet", system-ui;
+  font-weight: 800; /* Usa la versión ExtraBold para que se vea más gordita y tierna */
+  font-size: 4.2rem; /* Agrandar o achicar */
+  letter-spacing: 2px;
+
+  /* Relleno crema y borde */
+  color: rgb(255, 255, 255);
+  -webkit-text-stroke: 4px #715241;
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0px #4e3629;
+
+  margin: 0;
 }
 
 

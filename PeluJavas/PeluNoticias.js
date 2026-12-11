@@ -43,49 +43,49 @@ const ANIME_SERIES = [
   [
     n('Jump Festa 2027: My Hero Academia vuelve al escenario', '19 y 20 de diciembre de 2026',
       'Shueisha confirmó el evento para esos días en Japón y la serie volverá con nuevos anuncios.',
-      'https://gamerant.com/my-hero-academia-return-december-19-jump-festa-2027/', 'midoriya.jpg'),
+      'https://gamerant.com/my-hero-academia-return-december-19-jump-festa-2027/', 'jump_fest.jpeg'),
     n('Figuras del 10.º aniversario de Deku y All Might', '22 de diciembre de 2026 (Japón)',
       'Las figuras Amazing Heroes de Izuku Midoriya y Toshinori Yagi debutan primero en Japón y luego en el resto del mundo.',
-      'https://www.siliconera.com/my-hero-academia-10th-anniversary-deku-and-all-might-figures-debut-in-december', 'bakugo.jpg'),
+      'https://www.siliconera.com/my-hero-academia-10th-anniversary-deku-and-all-might-figures-debut-in-december', 'figuras.jpg'),
     n('El director Nezu llega a All’s Justice', '3 de diciembre de 2026',
       'El videojuego My Hero Academia: All’s Justice suma al director Nezu como personaje disponible.',
-      'https://www.gamersheroes.com/gaming-news/principal-nezu-now-available-in-my-hero-academia-alls-justice/', 'uraraka.jpg')
+      'https://www.gamersheroes.com/gaming-news/principal-nezu-now-available-in-my-hero-academia-alls-justice/', 'director.jpg')
   ],
   // Shingeki no Kyojin
   [
     n('Attack on Titan 3 sale el 10 de diciembre', '10 de diciembre de 2026',
       'El nuevo juego de Koei Tecmo y Omega Force llega a PS5, Xbox Series, Switch 2 y PC.',
-      'https://www.gamedeveloper.com/press-release/koei-tecmo-locks-in-dec-10-2026-release-date-for-attack-on-titan-3', 'eren.jpg'),
+      'https://www.gamedeveloper.com/press-release/koei-tecmo-locks-in-dec-10-2026-release-date-for-attack-on-titan-3', 'snk3.jpg'),
     n('Demo de Attack on Titan 3 contra el Titán Bestia', '1 de diciembre de 2026',
       'La demo gratuita permite enfrentar al Titán Bestia y, con datos de guardado, desbloquear un accesorio exclusivo.',
-      'https://tribune.com.pk/story/2643519/attack-on-titan-3-demo-gives-fans-early-battle-against-one-of-animes-major-threats', 'mikasa.jpg'),
+      'https://tribune.com.pk/story/2643519/attack-on-titan-3-demo-gives-fans-early-battle-against-one-of-animes-major-threats', 'titan_bestia.jpg'),
     n('Nuevo arte por los 17 años de Attack on Titan', 'Septiembre de 2026',
       'Koei Tecmo celebró el aniversario de la franquicia con una ilustración nueva de Attack on Titan 3.',
-      'https://www.koeitecmoamerica.com/?p=3999', 'levi.jpg')
+      'https://www.koeitecmoamerica.com/?p=3999', '17anos.jpg')
   ],
   // Re:Zero
   [
     n('Re:Zero temporada 4 ya está en emisión', 'Desde el 8 de abril de 2026',
       'Son 19 episodios en dos cours, coincidiendo con el 10.º aniversario de la franquicia.',
-      'https://respawn.outlookindia.com/pop-culture/pop-culture-news/rezero-season-4-release-and-10th-anniversary-celebration-details', 'subaru.jpg'),
+      'https://respawn.outlookindia.com/pop-culture/pop-culture-news/rezero-season-4-release-and-10th-anniversary-celebration-details', 're4.jpg'),
     n('Comienza el Arco de Recaptura', '12 de agosto de 2026',
       'Tras cerrar el arco de la Pérdida, el episodio 12 abrió el Arco de Recaptura de la temporada 4.',
-      'https://gamerant.com/rezero-season-4-episode-12-release-date-time/', 'emilia.jpg'),
+      'https://gamerant.com/rezero-season-4-episode-12-release-date-time/', 'recap.jpg'),
     n('Shaula y Reid Astrea se suman al elenco', 'Temporada 4 de Re:Zero',
       'Fairouz Ai da voz a Shaula y Tomokazu Sugita a Reid Astrea; el opening es “Recollect”.',
-      'https://comicbook.com/anime/news/rezero-season-4-confirms-spring-2026-premiere-with-epic-trailer', 'rem.jpg')
+      'https://comicbook.com/anime/news/rezero-season-4-confirms-spring-2026-premiere-with-epic-trailer', 'shaurei.jpg')
   ],
   // Konosuba
   [
     n('Confirman la temporada 4 de KonoSuba', '13 de enero de 2026',
       'El anuncio llegó en la transmisión por los 10 años del anime.',
-      'https://www.theouterhaven.net/konosuba-10th-anniversary-confirms-4th-tv-anime-season-and-game/', 'megumin.jpg'),
+      'https://www.theouterhaven.net/konosuba-10th-anniversary-confirms-4th-tv-anime-season-and-game/', 'kono4.jpg'),
     n('KonoSuba 4 llegará en 2027 con el estudio ENGI', '26 de julio de 2026',
       'Se reveló el primer visual, el personal y la ventana de estreno de 2027.',
-      'https://www.animenewsnetwork.com/news/2026-07-26/konosuba-god-blessing-on-this-wonderful-world-4-anime-reveals-staff-2027-debut/.239976', 'aqua.jpg'),
+      'https://www.animenewsnetwork.com/news/2026-07-26/konosuba-god-blessing-on-this-wonderful-world-4-anime-reveals-staff-2027-debut/.239976', 'konoengi.jpg'),
     n('Nuevo juego móvil de KonoSuba', 'Julio de 2026',
       'Kadokawa presentó el RPG para móviles Machisuba junto al anuncio de la temporada 4.',
-      'https://www.notebookcheck.net/KonoSuba-season-4-confirmed-as-new-mobile-RPG-Machisuba-drops.1353453.0.html', 'darkness.jpg')
+      'https://www.notebookcheck.net/KonoSuba-season-4-confirmed-as-new-mobile-RPG-Machisuba-drops.1353453.0.html', 'konogame.jpg')
   ],
   // Tensei Shitara Slime Datta Ken
   [
@@ -103,25 +103,25 @@ const ANIME_SERIES = [
   [
     n('Project Rasengan: una nueva era para Naruto', '10 de octubre de 2026',
       'En el NYCC se presentó una hoja de ruta con manga, anime, juego móvil y juego de cartas.',
-      'https://www.viz.com/press-releases/v/1006772', 'naruto.jpg'),
+      'https://www.viz.com/press-releases/v/1006772', 'rasengan.jpg'),
     n('Naruto x Ninkū: anime limitado de cuatro episodios', '10 de octubre de 2026',
       'Un crossover donde el Equipo 7 recibe una misión de Kakashi.',
-      'https://tribune.com.pk/story/2634223/naruto-anime-series-and-shadow-rising-manga-announced-at-new-york-comic-con', 'sasuke.jpg'),
+      'https://tribune.com.pk/story/2634223/naruto-anime-series-and-shadow-rising-manga-announced-at-new-york-comic-con', 'narunin.jpg'),
     n('Kishimoto dibuja Naruto: Shadow Rising', '10 de octubre de 2026',
       'El creador trabaja en un nuevo manga; el teaser muestra a Naruto, Sasuke, Kakashi y Sakura.',
-      'https://respawn.outlookindia.com/amp/story/pop-culture/pop-culture-news/kishimoto-reveals-new-naruto-manga-and-franchise-updates', 'sakura.jpg')
+      'https://respawn.outlookindia.com/amp/story/pop-culture/pop-culture-news/kishimoto-reveals-new-naruto-manga-and-franchise-updates', 'rising.jpg')
   ],
   // Dragon Ball Super
   [
     n('Dragon Ball Super: Beerus se estrenó', '11 de octubre de 2026',
       'La versión mejorada de Super, con escenas nuevas y audio regrabado, llegó a Crunchyroll en todo el mundo.',
-      'https://www.siliconera.com/dragon-ball-super-beerus-anime-debut-date-and-ads-announced/', 'goku_ssj.jpg'),
+      'https://www.siliconera.com/dragon-ball-super-beerus-anime-debut-date-and-ads-announced/', 'beerus.jpg'),
     n('Se confirma Dragon Ball Super: The Galactic Patrol', 'Anunciado en 2026',
       'Es la continuación de Super desde el Arco de Supervivencia Universal.',
-      'https://hypebeast.com/2026/1/dragon-ball-super-beerus-fall-launch-trailer-release-info', 'vegeta_ssj.jpg'),
+      'https://hypebeast.com/2026/1/dragon-ball-super-beerus-fall-launch-trailer-release-info', 'galactic.jpg'),
     n('Goku se enfrenta a Freezer en Beerus', '6 de diciembre de 2026',
       'Según los avances del episodio 9, Goku se transforma por fin en Super Saiyan Blue frente a Freezer.',
-      'https://www.levelup.com/en/news/dragon-ball-super-beerus-fixes-one-of-the-franchises-biggest-inconsistencies-but-also-completely-removes-a-classic-anime-character/', 'goku_ssb.jpg')
+      'https://www.levelup.com/en/news/dragon-ball-super-beerus-fixes-one-of-the-franchises-biggest-inconsistencies-but-also-completely-removes-a-classic-anime-character/', 'gokufre.jpg')
   ]
 ];
 
@@ -152,88 +152,88 @@ const NOTICIAS = {
   pokemon: [
     n('Día de la Comunidad en Pokémon GO', '12 y 13 de diciembre de 2026',
       'Vuelven los 14 Pokémon destacados del año, desde Vulpix hasta Pawniard, con sus formas variocolor y movimientos exclusivos.',
-      'https://www.pokemon-france.com/en/news/pokemon-go-december-community-day-brings-back-14-pokemon-and-their-exclusive-moves/', 'eevee.png'),
+      'https://www.pokemon-france.com/en/news/pokemon-go-december-community-day-brings-back-14-pokemon-and-their-exclusive-moves/', 'pokemon_go.jpg'),
     n('Lugia llega a TCG Pocket', '16 de diciembre de 2026',
       'La expansión Legend of the Silver Ocean trae a Lugia ex y tres mazos de préstamo.',
-      'https://www.pokemon-france.com/en/news/', 'snorlax.png'),
+      'https://www.pokemon-france.com/en/news/', 'lugia_tgc.jpg'),
     n('Navidad en Pokémon Pokopia', '11 de diciembre al 10 de enero',
       'El evento de Delibird permite cambiar cajas de regalo por objetos y muebles.',
-      'https://www.nintendolife.com/news/2026/12/pokemon-pokopia-embraces-the-festive-season-in-next-limited-time-event', 'eevee.png'),
+      'https://www.nintendolife.com/news/2026/12/pokemon-pokopia-embraces-the-festive-season-in-next-limited-time-event', 'poke_navi.jpg'),
     n('Nuevo reglamento M-D en Pokémon Champions', '2 de diciembre de 2026 al 3 de marzo de 2027',
       'El cuarto reglamento competitivo suma Pokémon, Megaevoluciones y objetos nuevos al juego.',
-      'https://www.vice.com/en/article/pokemon-announces-new-mega-evolutions-arriving-in-december/', 'snorlax.png'),
+      'https://www.vice.com/en/article/pokemon-announces-new-mega-evolutions-arriving-in-december/', 'poke_champ.jpg'),
     n('Pokopia: expansión Dazzling Decorations', '9 de diciembre de 2026',
       'La nueva parte de la expansión pide la actualización 3.0.0 y trae a Galcremie al juego.',
-      'https://pokemongohub.net/post/news/pokemon-news-this-week-wind-and-waves-starters-in-new-pokemon-music-video-galcremie-regulation-m-d-and-more/', 'eevee.png'),
+      'https://pokemongohub.net/post/news/pokemon-news-this-week-wind-and-waves-starters-in-new-pokemon-music-video-galcremie-regulation-m-d-and-more/', 'pokedaz.jpg'),
     n('Los iniciales de la Gen 10, en un videoclip', 'Diciembre de 2026',
       'Un video musical muestra por primera vez en acción a los Pokémon iniciales de Winds y Waves.',
-      'https://pokemongohub.net/post/news/pokemon-news-this-week-wind-and-waves-starters-in-new-pokemon-music-video-galcremie-regulation-m-d-and-more/', 'snorlax.png'),
+      'https://pokemongohub.net/post/news/pokemon-news-this-week-wind-and-waves-starters-in-new-pokemon-music-video-galcremie-regulation-m-d-and-more/', 'pokewind.jpg'),
     n('Pokémon Winds y Waves: la décima generación', 'Anunciado el 27 de febrero de 2026',
       'Los nuevos juegos principales llegarán a Nintendo Switch 2 durante 2027.',
-      'https://dotesports.com/pokemon/news/pokemon-presents-2026-everything-revealed', 'eevee.png'),
+      'https://dotesports.com/pokemon/news/pokemon-presents-2026-everything-revealed', 'pokewaves.jpg'),
     n('Pokémon Champions debuta en Switch', 'Desde el 26 de abril de 2026',
       'El juego de batallas competitivas llegó a Switch y Switch 2, con versión móvil más adelante en el año.',
-      'https://www.cgccards.com/news/article/14980/pokemon-day-2026-direct/', 'snorlax.png'),
+      'https://www.cgccards.com/news/article/14980/pokemon-day-2026-direct/', 'pokechampions.jpg'),
     n('Pokémon cumple 30 años', '27 de febrero de 2026',
       'La transmisión del Día Pokémon trajo anuncios de juegos nuevos, lanzamientos retro y novedades de los juegos en línea.',
-      'https://www.techradar.com/live/news/pokemon-presents-february-2026', 'eevee.png')
+      'https://www.techradar.com/live/news/pokemon-presents-february-2026', 'poke30.jpg')
   ],
 
   sonic: [
     n('Primer tráiler de Sonic 4', 'Estreno: 19 de marzo de 2027',
       'Sonic y sus amigos, junto a Shadow, viajan en el tiempo para detener a Robotnik. Aparecen Amy y Metal Sonic.',
-      'https://www.crunchyroll.com/news/latest/2026/12/9/sonic-the-hedgehog-4-first-trailer', 'sonic pequeño.png'),
+      'https://www.crunchyroll.com/news/latest/2026/12/9/sonic-the-hedgehog-4-first-trailer', 'trailer_sonic4.jpg'),
     n('Sonic Frontiers en Switch 2', '23 de junio de 2026',
       'Llegó la Definitive Edition, como parte del aniversario 35 de la saga.',
-      'https://en.wikipedia.org/wiki/Sonic_Frontiers', 'shadow Batman.png'),
+      'https://en.wikipedia.org/wiki/Sonic_Frontiers', 'sonic_frontiers2.jpg'),
     n('Sonic Rumble cambia de nombre', 'Marzo de 2026',
       'El juego de fiesta pasó a llamarse Sonic Rumble Party.',
-      'https://en.wikipedia.org/wiki/Sonic_Rumble_Party', 'sonic pequeño.png'),
+      'https://en.wikipedia.org/wiki/Sonic_Rumble_Party', 'sonic_party.jpg'),
     n('SEGA y Lingokids: Sonic para los más pequeños', '3 de diciembre de 2026',
       'Nuevos juegos infantiles con Sonic desarrollados por Lingokids Studios junto a SEGA.',
-      'https://sega.prezly.com/sega-partners-with-lingokids-to-bring-sonic-the-hedgehog-to-a-new-generation-of-fans', 'shadow Batman.png'),
+      'https://sega.prezly.com/sega-partners-with-lingokids-to-bring-sonic-the-hedgehog-to-a-new-generation-of-fans', 'sonic_link.jpg'),
     n('Sonic aparece en Angry Birds 3', '23 de diciembre de 2026',
       'El erizo corre junto a Chuck en el tráiler de la película, que llega a cines ese día.',
-      'https://www.complex.com/pop-culture/a/bernadette-giacomazzo/sonic-cameo-angry-birds-trailer', 'sonic pequeño.png'),
+      'https://www.complex.com/pop-culture/a/bernadette-giacomazzo/sonic-cameo-angry-birds-trailer', 'sonic_angry.jpg'),
     n('Animación del 35 aniversario: Memories and Beyond', 'Noviembre de 2026',
       'SEGA celebró los 35 años de Sonic con una animación especial.',
-      'https://www.gematsu.com/2026/11/sonic-the-hedgehog-35th-anniversary-animation-memories-and-beyond', 'shadow Batman.png'),
+      'https://www.gematsu.com/2026/11/sonic-the-hedgehog-35th-anniversary-animation-memories-and-beyond', 'sonic35.jpg'),
     n('Metal Sonic con lentes en el fondo de diciembre', 'Diciembre de 2026',
       'Sonic Channel publicó su wallpaper del mes: el último personaje en ponerse anteojos es Metal Sonic.',
-      'https://www.sonicstadium.org/articles/sonic/sonic-channel-posts-december-2026-wallpaper-artwork-featuring-metal-sonic-wearing-glasses-r3821/', 'sonic pequeño.png'),
+      'https://www.sonicstadium.org/articles/sonic/sonic-channel-posts-december-2026-wallpaper-artwork-featuring-metal-sonic-wearing-glasses-r3821/', 'metalentes.jpg'),
     n('IDW Sonic #92 con portada especial', '9 de diciembre de 2026',
       'El número sale con una portada alternativa en foil ilustrada por Natalie Haines.',
-      'https://www.sonicstadium.org/', 'shadow Batman.png'),
+      'https://www.sonicstadium.org/', 'idw_p3.jpg'),
     n('Película del universo Sonic en diciembre de 2028', 'Confirmado por Paramount',
       'Paramount anunció un nuevo largometraje del universo Sonic, que podría ser un spin-off.',
-      'https://www.psu.com/tag/sonic-the-hedgehog-spinoff/', 'sonic pequeño.png')
+      'https://www.psu.com/tag/sonic-the-hedgehog-spinoff/', 'evento2028.jpg')
   ],
 
   snoopy: [
     n('Snoopy celebra la Navidad en Burger King', 'Desde el 1 de diciembre de 2026',
       'Menú navideño en locales participantes de EE. UU., con gorros de Snoopy y juguetes, hasta agotar stock.',
-      'https://qz.com/burger-king-peanuts-holiday-menu-snoopy-beanies-120126', 'snoopy rosa.png'),
+      'https://qz.com/burger-king-peanuts-holiday-menu-snoopy-beanies-120126', 'snoopy_burger.jpg'),
     n('Joe Cool llega a Crocs', '8 de diciembre de 2026',
       'Un zueco forrado de invierno inspirado en el alter ego más relajado de Snoopy.',
-      'https://screenrant.com/peanuts-snoopy-crocs-joe-cool-2026/', 'snoopy mecanico.png'),
+      'https://screenrant.com/peanuts-snoopy-crocs-joe-cool-2026/', 'joe_crocs.jpg'),
     n('Snoopy Presents: 12 Days of Snoopy', '13 de noviembre de 2026',
       'Snoopy termina en la lista de traviesos de Santa y tiene 12 días para demostrar que es un buen beagle.',
-      'https://www.apple.com/tv-pr/originals/snoopy-presents-12-days-of-snoopy/', 'snoopy rosa.png'),
+      'https://www.apple.com/tv-pr/originals/snoopy-presents-12-days-of-snoopy/', '12days.jpg'),
     n('A Charlie Brown Christmas, gratis para ver', '12 y 13 de diciembre de 2026',
       'El clásico navideño tendrá una ventana de visionado gratuita, sin necesidad de un dispositivo Apple.',
-      'https://blog.fivecentsplease.org/2026/10/?m=1', 'snoopy mecanico.png'),
+      'https://blog.fivecentsplease.org/2026/10/?m=1', 'charlie_navidad.jpg'),
     n('Nuevo globo de Snoopy en el desfile de Macy’s', 'Otoño de 2026',
       'El desfile de Macy’s estrenó un globo nuevo de Snoopy.',
-      'https://blog.fivecentsplease.org/2026/10/?m=1', 'snoopy rosa.png'),
+      'https://blog.fivecentsplease.org/2026/10/?m=1', 'snopyglobo.jpg'),
     n('Vaso otoñal de Snoopy en Starbucks', 'Septiembre de 2026',
       'Starbucks lanzó un vaso temático de otoño y una colección de Peanuts.',
-      'https://abcnews.com/GMA/Food/starbucks-launches-fall-themed-snoopy-cup-peanuts-collection/story?id=136456139', 'snoopy mecanico.png'),
+      'https://abcnews.com/GMA/Food/starbucks-launches-fall-themed-snoopy-cup-peanuts-collection/story?id=136456139', 'starsnoopy.jpg'),
     n('Show de 600 drones de Snoopy en Taipéi', '3 de diciembre de 2026',
       'La colaboración culmina con un espectáculo de drones que lleva a Snoopy y su pandilla al cielo de Taipéi.',
-      'https://www.wildbrain.com/trade-news/peanuts-builds-on-global-momentum-with-new-consumer-products-and-experiences-brokered-by-wildbrain', 'snoopy rosa.png'),
+      'https://www.wildbrain.com/trade-news/peanuts-builds-on-global-momentum-with-new-consumer-products-and-experiences-brokered-by-wildbrain', 'chasnoopy.jpg'),
     n('Snoopy Presents: There’s No Place Like Home, Snoopy', '31 de julio de 2026',
       'En el especial de Apple TV, la casita de Snoopy se vende por accidente en una venta de garaje.',
-      'https://www.awn.com/tag/peanuts-worldwide', 'snoopy mecanico.png')
+      'https://www.awn.com/tag/peanuts-worldwide', 'homesnoopy.jpg')
   ]
 };
 
@@ -242,6 +242,8 @@ Object.keys(NOTICIAS).forEach(tema => NOTICIAS[tema].forEach((x, i) => { x.tema 
 
 // ---------- estilos ----------
 document.head.insertAdjacentHTML('beforeend', `<style>
+  @import url('https://googleapis.com');
+
   .nc-escena { display:flex; align-items:center; gap:14px; }
   .nc-v .nc-escena { flex-direction:column; }
   .nc-viewport { flex:1; min-width:0; width:100%; }
@@ -259,9 +261,75 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   @keyframes nc-izq { from { opacity:0; transform:translateX(-40px); } to { opacity:1; transform:none; } }
   @keyframes nc-aba { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:none; } }
   @keyframes nc-arr { from { opacity:0; transform:translateY(-30px); } to { opacity:1; transform:none; } }
-  .nc-img-click { cursor:pointer; }
+
+  /* Tarjeta y contenedor de imagen completa */
+  .nc-card { background:#fff1e6; border-radius:24px; border:4px solid transparent !important; }
+  .nc-img-box { position:relative; overflow:hidden; flex-shrink:0; background:#e9d8fd; }
+  .nc-img-box img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; cursor:pointer; }
+
+  /* Insignia esquina superior izquierda */
+  .nc-badge { position:absolute; top:10px; left:10px; z-index:2; padding:4px 12px; border-radius:10px;
+    font-weight:bold; line-height:1.1; box-shadow:0 3px 6px rgba(0,0,0,.3); pointer-events:none; }
+  .nc-v .nc-badge { top:6px; left:6px; padding:2px 8px; font-size:.75rem !important; }
+
+  /* 1. ANIME: Rojo, amarillo, celeste y verde pastel en estilo Manga/Cómic */
+  .nc-tema-anime {
+    border: 4px solid transparent !important;
+    background: linear-gradient(#fff1e6, #fff1e6) padding-box,
+                linear-gradient(135deg, #ff9aa2, #ffdac1, #fff3b0, #b5ead7, #a2d2ff) border-box;
+  }
+  .nc-tema-anime .nc-badge {
+    font-family: 'Bangers', cursive;
+    font-size: 1.25rem;
+    letter-spacing: 1.5px;
+    background: linear-gradient(120deg, #ff9aa2 0%, #fff3b0 35%, #b5ead7 68%, #a2d2ff 100%);
+    color: #2b2d42;
+    border: 2px solid #2b2d42;
+    box-shadow: 3px 3px 0px #2b2d42; /* Sombra sólida estilo viñeta de cómic */
+    text-shadow: 1px 1px 0px #ffffff;
+  }
+
+  /* 2. POKÉMON: Rojo con Blanco */
+  .nc-tema-pokemon { border-color:#ee1515 !important; }
+  .nc-tema-pokemon .nc-badge {
+    font-family: 'Russo One', sans-serif;
+    font-size: .95rem;
+    letter-spacing: .5px;
+    background: linear-gradient(180deg, #ee1515 50%, #ffffff 50%);
+    color: #222222;
+    border: 2px solid #222222;
+    text-shadow: 0 0 4px #ffffff, 0 0 2px #ffffff;
+  }
+
+  /* 3. SONIC: Azul con Amarillo */
+  .nc-tema-sonic { border-color:#0054a6 !important; }
+  .nc-tema-sonic .nc-badge {
+    font-family: 'Russo One', sans-serif;
+    font-style: italic;
+    font-size: .95rem;
+    letter-spacing: .5px;
+    background: #0054a6;
+    color: #ffcc00;
+    border: 2px solid #ffcc00;
+    text-shadow: 2px 2px 0 #002855;
+  }
+
+  /* 4. SNOOPY: Celeste pastel y estilo tierno redondeado */
+  .nc-tema-snoopy { border-color:#a2d2ff !important; }
+  .nc-tema-snoopy .nc-badge {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border-radius: 999px; /* Forma de nube/píldora suave */
+    background: #bde0fe;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    text-shadow: 1px 1px 2px #5c9ead;
+  }
+
   @media (max-width: 767px) { .nc-h .nc-escena { gap:6px; } .nc-flecha { width:40px; height:40px; font-size:24px; } }
 </style>`);
+
 
 function crear(tag, clase, texto) {
   const e = document.createElement(tag);
@@ -270,29 +338,40 @@ function crear(tag, clase, texto) {
   return e;
 }
 
+const ETIQUETAS = {
+  anime: 'Anime',
+  pokemon: 'Pokemon',
+  sonic: 'SONIC',
+  snoopy: 'Snoopy'
+};
+
 // ---------- tarjeta de una noticia ----------
 function tarjeta(x, compacta, alClickImagen) {
   const col = compacta ? document.createElement('div') : crear('div', 'col');
-  const card = crear('article', compacta
-    ? 'card border-0 shadow overflow-hidden flex-row'
-    : 'card h-100 border-0 shadow overflow-hidden');
-  card.style.cssText = 'background:#fff1e6;border-radius:24px';
+  const card = crear('article', (compacta
+    ? 'card shadow overflow-hidden flex-row'
+    : 'card h-100 shadow overflow-hidden') + ' nc-card nc-tema-' + x.tema);
 
-  const img = crear('img', (compacta ? '' : 'w-100 ') + 'nc-img-click');
+  const imgBox = crear('div', 'nc-img-box');
+  imgBox.style.cssText = compacta ? 'width:130px;min-height:100%' : 'width:100%;aspect-ratio:16/10';
+
+  const badge = crear('span', 'nc-badge', ETIQUETAS[x.tema] || '');
+
+  const img = crear('img', 'nc-img-click');
   img.alt = x.titulo;
   img.title = 'Ver las siguientes noticias';
   img.dataset.nid = x.nid;
   IMAGENES.set(x.nid, img);
   img.src = x.imagen || RESPALDO[x.tema] || LOGO;
-  img.style.cssText = compacta
-    ? 'width:130px;min-height:100%;flex-shrink:0;object-fit:contain;padding:8px;background:linear-gradient(135deg,#f8c8d8,#cdb8f0)'
-    : 'aspect-ratio:16/10;object-fit:contain;padding:12px;background:linear-gradient(135deg,#f8c8d8,#cdb8f0)';
+
   img.onerror = () => {
     img.onerror = () => { img.onerror = null; img.src = LOGO; };
     x.fallo = true; // la imagen escrita a mano no existe
     img.src = x.imagenApi || RESPALDO[x.tema] || LOGO;
   };
   img.addEventListener('click', alClickImagen);
+
+  imgBox.append(badge, img);
 
   const body = crear('div', compacta ? 'card-body p-3 d-flex flex-column' : 'card-body d-flex flex-column');
   const a = crear('a', 'fw-bold mt-auto align-self-start', 'Leer más');
@@ -306,10 +385,11 @@ function tarjeta(x, compacta, alClickImagen) {
     parrafo,
     a
   );
-  card.append(img, body);
+  card.append(imgBox, body);
   col.append(card);
   return col;
 }
+
 
 // ---------- carrusel ----------
 function carrusel(caja, lista, vertical) {
