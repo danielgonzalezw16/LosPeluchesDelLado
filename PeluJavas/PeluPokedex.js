@@ -70,7 +70,7 @@ raiz.innerHTML = `
       <span id="pdPagina"></span>
       <button type="button" id="pdNext">Siguiente ›</button>
     </div>
-    <p class="text-center small mt-3 mb-0" style="color:#4e3629">Datos e imágenes: <a href="https://pokeapi.co" target="_blank" rel="noopener" style="color:#4e3629">PokéAPI</a></p>
+    <p class="text-center small mt-3 mb-0" style="color:#4e3629">Datos e imágenes: <a href="https://pokeapi.co"  rel="noopener" style="color:#4e3629">PokéAPI</a></p>
   </div>
   <div class="modal fade" id="pdModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">

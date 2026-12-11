@@ -257,7 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (esAdmin) {
       contenedorBotones.innerHTML = `
         <a href="${rutaPerfil}" class="btn btn-cafe-claro fs-5 me-2">${nombreCorto} | Admin |</a>
-        <a href="${rutaRegistro}" class="btn btn-warning fs-5 text-dark fw-bold" target="_blank">Admin Registro</a>
+        <a href="${rutaRegistro}" class="btn btn-warning fs-5 text-dark fw-bold" >Admin Registro</a>
       `;
     } else if (esVendedor) {
       contenedorBotones.innerHTML = `
