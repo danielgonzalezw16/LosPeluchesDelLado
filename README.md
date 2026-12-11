@@ -82,4 +82,4 @@ Estas son observaciones de una revisión de código, documentadas para que quien
 
 ## Créditos
 
-Grupo 8 de Jóvenes Vendedores — © 2026 Lo Quieres, Te lo Vendo. Todos los derechos reservados.
+Grupo 8 de Jóvenes Vendedores — © 2026 Pastel Plushes. Todos los derechos reservados.
