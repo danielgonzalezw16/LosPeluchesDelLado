@@ -66,12 +66,12 @@ busqIndex.addEventListener("submit", function(eventoIndex) {
 
     // Al estar en el index.html principal, la ruta comienza directo desde PeluPages
     if (valorIndex === 'snoopy') {
-        window.open("PeluPages/Categorias/Categoria_Snoopys.html", '_blank');
+        window.open("PeluPages/Categorias/Categoria_Snoopys.html", '_self');
     } else if (valorIndex === 'sonic') {
-        window.open("PeluPages/Categorias/Categoria_Sonic.html", '_blank');
+        window.open("PeluPages/Categorias/Categoria_Sonic.html", '_self');
     } else if (valorIndex === 'anime') {
-        window.open("PeluPages/Categorias/Categoria_Anime.html", '_blank');
+        window.open("PeluPages/Categorias/Categoria_Anime.html", '_self');
     } else if (valorIndex === 'pokemon') {
-        window.open("PeluPages/Categorias/Categoria_Pokemon.html", '_blank');
+        window.open("PeluPages/Categorias/Categoria_Pokemon.html", '_self');
     }
 });

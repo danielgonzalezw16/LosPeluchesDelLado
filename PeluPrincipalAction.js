@@ -135,7 +135,7 @@ const logo = document.getElementById("logo");
 if (logo) {
   logo.addEventListener('click', () => {
       const enSubCarpeta = window.location.pathname.includes("/PeluPages/");
-      window.open(enSubCarpeta ? "../../index.html" : "index.html", '_blank');
+      window.open(enSubCarpeta ? "../../index.html" : "index.html", '_self');
   });
 }
 
@@ -297,7 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const btnProductos = document.getElementById("btn-lista-productos");
       btnProductos.addEventListener("click", () => {
         const enSubCarpeta = window.location.pathname.includes("/PeluPages/");
-        window.open(enSubCarpeta ? "../Principales/PeluListaProductos.html" : "PeluPages/Principales/PeluListaProductos.html", "_blank");
+        window.open(enSubCarpeta ? "../Principales/PeluListaProductos.html" : "PeluPages/Principales/PeluListaProductos.html", "_self");
       });
     }
   }

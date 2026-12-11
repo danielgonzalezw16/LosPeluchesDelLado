@@ -65,7 +65,7 @@
     const valor = text.value.trim().toLowerCase();
     lista.style.display = "none";
     if (destinos[valor]) {
-      window.open(base + destinos[valor], "_blank");
+      window.open(base + destinos[valor], "_self");
     }
   });
 })();
