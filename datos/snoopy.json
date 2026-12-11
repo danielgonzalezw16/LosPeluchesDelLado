@@ -1,0 +1,14 @@
+[
+  {
+    "nombre": "Snoopy",
+    "imagen": "PeluAssets/Peluches/snoopy rosa.png",
+    "dato": "Es un beagle de la tira Peanuts, creada por Charles Schulz en 1950.",
+    "enlace": "https://es.wikipedia.org/wiki/Snoopy"
+  },
+  {
+    "nombre": "Snoopy en el espacio",
+    "imagen": "PeluAssets/Peluches/snoopy mecanico.png",
+    "dato": "El módulo lunar del Apolo 10 (1969) se llamó Snoopy.",
+    "enlace": "https://es.wikipedia.org/wiki/Apolo_10"
+  }
+]

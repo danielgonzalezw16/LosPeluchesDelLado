@@ -1,0 +1,14 @@
+[
+  {
+    "nombre": "Sonic",
+    "imagen": "PeluAssets/Peluches/sonic pequeño.png",
+    "dato": "Su primer juego, Sonic the Hedgehog, salió en 1991.",
+    "enlace": "https://es.wikipedia.org/wiki/Sonic_the_Hedgehog"
+  },
+  {
+    "nombre": "Shadow",
+    "imagen": "PeluAssets/Peluches/shadow Batman.png",
+    "dato": "Apareció por primera vez en Sonic Adventure 2 (2001).",
+    "enlace": "https://es.wikipedia.org/wiki/Shadow_the_Hedgehog"
+  }
+]
