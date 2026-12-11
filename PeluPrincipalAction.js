@@ -145,7 +145,7 @@ if (logo) {
 // ==========================================
 // FORMULARIO DE USUARIO (REGISTRO)
 // ==========================================
-function validacion(event){
+async function validacion(event) {
   event.preventDefault();
   const vLetras = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
   const vCorreo = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -198,47 +198,42 @@ function validacion(event){
     inputCorreo.classList.add("is-valid");
   }
 
-  let usuarios = JSON.parse(localStorage.getItem("usuariosDB")) || [];
-  const nuevoUsuario = { nombre, correo, contrasena, rol: "user" };
+  try {
+    // Registra el usuario en ms-auth (POST /auth/register) y guarda los tokens JWT
+    await BackendAPI.register(nombre, contrasena);
 
-  const existe = usuarios.some(u => u.correo === correo);
-  if (existe) {
-    alert("Este correo ya se encuentra registrado. Intenta Iniciar Sesión.");
+    // Conservamos el correo en usuarioLogueado para que el carrito y el historial del frontend sigan funcionando por usuario
+    const usuarioActual = JSON.parse(localStorage.getItem("usuarioLogueado")) || {};
+    usuarioActual.nombre = nombre;
+    usuarioActual.correo = correo;
+    localStorage.setItem("usuarioLogueado", JSON.stringify(usuarioActual));
+
+    window.location.href = "PeluUsuario.html";
+    return true;
+  } catch (err) {
+    alert(err.message || "No se pudo registrar el usuario.");
     return false;
   }
-
-  usuarios.push(nuevoUsuario);
-  localStorage.setItem("usuariosDB", JSON.stringify(usuarios));
-  localStorage.setItem("usuarioLogueado", JSON.stringify(nuevoUsuario));
-
-  window.location.href = "PeluUsuario.html";
-  return true;
 }
 
 // ==========================================
 // FORMULARIO DE INICIO DE SESIÓN (LOGIN)
 // ==========================================
-function loginUsuario(event) {
-  event.preventDefault();
+async function loginUsuario(event) {
+    event.preventDefault();
+    const username = document.getElementById("correoLogin").value.trim();
+    const password = document.getElementById("passLogin").value;
+    const errorBox = document.getElementById("errorLogin");
+    errorBox.classList.add("d-none");
 
-  const usuarioInput = document.getElementById("correoLogin").value.trim();
-  const passInput = document.getElementById("passLogin").value.trim();
-  const errorElement = document.getElementById("errorLogin");
-
-  const usuarios = JSON.parse(localStorage.getItem("usuariosDB")) || [];
-
-  const usuarioEncontrado = usuarios.find(
-    u => (u.correo === usuarioInput || u.nombre === usuarioInput) && u.contrasena === passInput
-  );
-
-  if (usuarioEncontrado) {
-    localStorage.setItem("usuarioLogueado", JSON.stringify(usuarioEncontrado));
-    if (errorElement) errorElement.classList.add("d-none");
-
-    window.location.href = "PeluUsuario.html";
-  } else {
-    if (errorElement) errorElement.classList.remove("d-none");
-  }
+    try {
+        await BackendAPI.login(username, password);
+        window.location.href = "../../index.html";
+    } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.classList.remove("d-none");
+    }
+    return false;
 }
 
 // ==========================================
