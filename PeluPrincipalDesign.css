@@ -479,3 +479,94 @@ footer{
     color: white;
     margin: 0;
 }
+
+
+/* Botones café claro (antes solo existían en el <style> del index) */
+.btn.btn-cafe-claro {
+  background-color: #e2a584;
+  color: white;
+}
+.btn.btn-cafe-claro:hover {
+  background-color: #a9825e;
+  border-color: #a9825e;
+  color: white;
+  cursor: pointer;
+}
+
+/* MENÚ "PRODUCTOS": el texto lleva al catálogo general y la flechita despliega las categorías hacia abajo */
+/* ---------------------------------------------------------------------------------------------------- */
+.menu-productos {
+  position: relative;
+  border-radius: 50rem;
+  transition: background-color 0.3s ease;
+}
+
+.menu-productos:hover {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.menu-productos.activo {
+  background-color: #ffffff;
+}
+
+#menuNav .menu-productos > .nav-link,
+#menuNav .menu-productos > .nav-link:hover {
+  background: transparent !important;
+  width: auto;          /* Bootstrap lo estira al 100%: así el texto y la flechita quedan juntos y centrados */
+  flex: 0 0 auto;
+  padding-right: 0.35rem;
+}
+
+.menu-productos-flecha {
+  border: 0;
+  background: transparent;
+  padding: 0.5rem 0.9rem 0.5rem 0.1rem;
+  cursor: pointer;
+  color: #5c4a3c;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 3;           /* por encima del logo, para que siempre se pueda presionar */
+}
+
+.menu-productos-flecha::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -4px;
+  transition: transform 0.2s ease;
+}
+
+.menu-productos-flecha[aria-expanded="true"]::after {
+  transform: rotate(-135deg);
+  margin-top: 4px;
+}
+
+.menu-productos .dropdown-menu {
+  min-width: 100%;
+  margin-top: 0.6rem !important;
+  padding: 0.4rem;
+  background: #ffe2c7;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+.menu-productos .dropdown-item {
+  color: #4e3629;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+}
+
+.menu-productos .dropdown-item:hover,
+.menu-productos .dropdown-item:focus {
+  background: #e7c2ae;
+  color: #3d2f24;
+}

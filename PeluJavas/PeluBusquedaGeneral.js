@@ -1,76 +1,71 @@
-// SECCION PRINCIPAL BUSQUEDA GENERAL
-// ----------------------------------
-const busq = document.querySelector(".busqueda");
-const text = document.getElementById("barraBusqueda");
-const listaSugerencias = document.querySelector(".sugerencias_busqueda");
-// Elementos que Podriamos Buscar
-const sugerenciasBusqueda = [
-  'Snoopy',
-  'Sonic',
-  'Anime',
-  'Pokemon'
-];
+// BUSCADOR CON AUTOCOMPLETAR (igual al de index.html)
+// Sirve para cualquier página: acepta los ids del index (barraBusquedaIndex)
+// y los ids generales (barraBusqueda). Si la página no tiene buscador, no hace nada.
+(() => {
+  const busq = document.querySelector(".busqueda");
+  const text = document.getElementById("barraBusquedaIndex") || document.getElementById("barraBusqueda");
+  const lista = document.querySelector(".sugerencias_busquedaIndex") || document.querySelector(".sugerencias_busqueda");
+  if (!busq || !text || !lista) return;
 
-// Evento de Escritura en Tiempo Real
-text.addEventListener("input", function() {
+  // Elementos que podemos buscar
+  const sugerenciasBusqueda = ["Snoopy", "Sonic", "Anime", "Pokemon"];
+
+  // Desde cualquier página dentro de PeluPages/ se sube dos niveles; desde la raíz no
+  const base = window.location.pathname.includes("/PeluPages/")
+    ? "../../PeluPages/Categorias/"
+    : "PeluPages/Categorias/";
+  const destinos = {
+    snoopy: "Categoria_Snoopys.html",
+    sonic: "Categoria_Sonic.html",
+    anime: "Categoria_Anime.html",
+    pokemon: "Categoria_Pokemon.html"
+  };
+
+  // Escritura en tiempo real
+  text.addEventListener("input", function () {
     const valor = text.value.trim().toLowerCase();
-    
-    // Limpiar Lista
-    listaSugerencias.innerHTML = "";
+    lista.innerHTML = "";
 
     if (valor === "") {
-        listaSugerencias.style.display = "none";
-        return;
+      lista.style.display = "none";
+      return;
     }
 
-    // Filtrar Coincidencias
-    const coincidencias = sugerenciasBusqueda.filter(termino => 
-        termino.toLowerCase().includes(valor)
+    const coincidencias = sugerenciasBusqueda.filter(termino =>
+      termino.toLowerCase().includes(valor)
     );
 
-    // Si hay Coincidencias, Mostramos
     if (coincidencias.length > 0) {
-        listaSugerencias.style.display = "block";
-        
-        coincidencias.forEach(item => {
-            const li = document.createElement("li");
-            li.textContent = item;
-            
-            // Haces clic Sugerencia, se rellena y oculta la lista
-            li.addEventListener("click", function() {
-                text.value = item;
-                listaSugerencias.style.display = "none";
-            });
-
-            listaSugerencias.appendChild(li);
+      lista.style.display = "block";
+      coincidencias.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        // Al hacer clic en una sugerencia se rellena el input y se oculta la lista
+        li.addEventListener("click", function () {
+          text.value = item;
+          lista.style.display = "none";
         });
+        lista.appendChild(li);
+      });
     } else {
-        listaSugerencias.style.display = "none";
+      lista.style.display = "none";
     }
-});
+  });
 
-// Ocultar sugerencias si se hace clic fuera de la búsqueda
-document.addEventListener("click", function(evento) {
+  // Ocultar sugerencias si se hace clic fuera de la búsqueda
+  document.addEventListener("click", function (evento) {
     if (!busq.contains(evento.target)) {
-        listaSugerencias.style.display = "none";
+      lista.style.display = "none";
     }
-});
+  });
 
-// Manejamons el Envio
-busq.addEventListener("submit", function(evento) {
-    // Ya sabemos, pero que no este vacio
+  // Envío del formulario
+  busq.addEventListener("submit", function (evento) {
     evento.preventDefault();
-
     const valor = text.value.trim().toLowerCase();
-    listaSugerencias.style.display = "none";
-
-if (valor === 'snoopy') {
-        window.open("../../PeluPages/Categorias/Categoria_Snoopys.html", '_blank');
-    } else if (valor === 'sonic') {
-        window.open("../../PeluPages/Categorias/Categoria_Sonic.html", '_blank');
-    } else if (valor === 'anime') {
-        window.open("../../PeluPages/Categorias/Categoria_Anime.html", '_blank');
-    } else if (valor === 'pokemon') {
-        window.open("../../PeluPages/Categorias/Categoria_Pokemon.html", '_blank');
+    lista.style.display = "none";
+    if (destinos[valor]) {
+      window.open(base + destinos[valor], "_blank");
     }
-});
+  });
+})();
