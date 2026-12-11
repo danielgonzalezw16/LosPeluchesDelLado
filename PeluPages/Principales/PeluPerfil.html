@@ -1,47 +1,33 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Perfil - Pastel Plushes</title>
-    <link rel="stylesheet" href="../../PeluPrincipalDesign.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="../../PeluPrincipalAction.js" defer></script>
-</head>
-<body class="d-flex align-items-center justify-content-center min-vh-100">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mi perfil | Pastel Plushes</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="../../PeluPrincipalDesign.css"><link rel="stylesheet" href="../../PeluDesigns/PeluPanel.css"><script src="../../permisos.js" defer></script><script src="../../PeluPrincipalAction.js" defer></script><script src="../../PeluJavas/PeluEditarPerfil.js" defer></script></head><body class="pp-page" ><header class="pp-header"><a href="../../index.html"><img src="../../PeluAssets/Iconos/Logo.png" alt="Pastel Plushes"></a><div class="init_button btn-group"></div></header><ul class="nav nav-justified rounded-5 shadow p-2 small" id="menuNav" style="background-color: #D7C4B7;"> 
+                
+                
+                <li class="nav-item">
+                    <a class="nav-link rounded-5 fs-6 fw-semibold text-uppercase text-pastel-cafe" href="../../index.html">Inicio</a>
+                </li>
 
-    <div class="formulario text-white text-center">
-        <h2 class="mb-4">Mi Perfil</h2>
-        
-        <div class="p-4 mb-3 bg-white text-dark rounded-4 shadow">
-            <h4 id="perfilNombre" class="fw-bold mb-2">Cargando...</h4>
-            <p id="perfilCorreo" class="text-muted mb-0">Cargando...</p>
-        </div>
+                
+                <li data-permiso="productos" class="nav-item">
+                    <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe "  href="PeluDuctos.html">Productos</a>
+                </li>
+                
+                
+                <li data-permiso="productos" class="nav-item">
+                    <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe"  href="PeluHistorial.html">Historial</a>
+                </li>
 
-        <div class="d-flex flex-column gap-2 mt-4">
-            <a href="../../index.html" class="btn btn-cafe-claro fs-5">Volver al Inicio</a>
-            <button type="button" onclick="cerrarSesion()" class="btn btn-danger fs-5">Cerrar Sesión</button>
-        </div>
-    </div>
-
-    <script>
-        // Proteger la vista: Cargar datos solo si hay sesión activa
-        document.addEventListener("DOMContentLoaded", () => {
-            const usuarioActivo = JSON.parse(localStorage.getItem("usuarioLogueado"));
-            
-            if (!usuarioActivo) {
-                alert("Debes iniciar sesión para acceder a tu perfil.");
-                window.location.href = "PeluIniciar.html";
-            } else {
-                document.getElementById("perfilNombre").innerText = usuarioActivo.nombre;
-                document.getElementById("perfilCorreo").innerText = usuarioActivo.correo;
-            }
-        });
-
-        function cerrarSesion() {
-            localStorage.removeItem("usuarioLogueado");
-            window.location.href = "../../index.html";
-        }
-    </script>
-</body>
-</html>
+                
+                <li data-permiso="productos" class="nav-item">
+                    <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe"  href="PeluSucursales.html">Sucursales</a>
+                </li>
+                
+                
+                <li data-permiso="ver_ordenes" class="nav-item">
+                <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe" 
+                    href="PeluListaOrdenes.html">Órdenes</a>
+                </li>
+                
+                <li data-permiso="ver_productos" class="nav-item">
+                <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe" 
+                    href="PeluListaProductos.html">Lista de Productos</a>
+                </li>
+            </ul><main class="pp-main"><h1>Mi perfil</h1><section class="pp-card"><img id="fotoVista" class="pp-avatar" src="../../PeluAssets/Iconos/Logo.png" alt="Foto de perfil"><h2 id="perfilNombre"></h2><p id="perfilCorreo"></p><form id="editarPerfil" hidden><label for="nombrePerfil">Nombre</label><input class="form-control" id="nombrePerfil" required maxlength="80"><label for="bioPerfil">Biografía</label><textarea class="form-control" id="bioPerfil" maxlength="500" rows="4"></textarea><label for="fotoPerfil">Foto de perfil (máx. 1 MB)</label><input class="form-control" type="file" id="fotoPerfil" accept="image/png,image/jpeg,image/webp"><label for="actualPerfil">Contraseña actual (solo para cambiar contraseña)</label><input class="form-control" id="actualPerfil" type="password" autocomplete="current-password"><label for="clavePerfil">Nueva contraseña</label><input class="form-control" id="clavePerfil" type="password" autocomplete="new-password"><label for="confPerfil">Confirmar contraseña</label><input class="form-control" id="confPerfil" type="password" autocomplete="new-password"><button class="btn btn-cafe-claro mt-3">Guardar cambios</button></form><p id="mensajePerfil" role="status"></p><a class="btn btn-cafe-claro" href="../../index.html">Inicio</a> <button id="salirPerfil" class="btn btn-outline-danger">Cerrar sesión</button></section></main></body></html>

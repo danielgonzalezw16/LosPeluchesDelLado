@@ -328,3 +328,15 @@ function guardarOrden(orden) {
   localStorage.setItem(CLAVE_ORDENES, JSON.stringify(ordenes));
   return nueva;
 }
+
+ // --Estado de órdenes--
+function actualizarEstadoOrden(id, estado) {
+  if (!tienePermiso("editar_estado_orden")) throw new Error("No tienes permiso.");
+  if (!["Pendiente", "En preparación", "Entregada"].includes(estado)) throw new Error("Estado inválido.");
+  const lista = obtenerOrdenes();
+  const orden = lista.find(o => String(o.id) === String(id));
+  if (!orden) throw new Error("Orden no encontrada.");
+  orden.estado = estado;
+  localStorage.setItem(CLAVE_ORDENES, JSON.stringify(lista));
+  return orden;
+}

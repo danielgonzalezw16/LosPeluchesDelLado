@@ -148,10 +148,27 @@ async function iniciarOrdenes() {
     if (!o) return;
     const { neto, iva, total } = desglosarIva(totalOrden(o));
     document.getElementById("modal-titulo").textContent = "Orden #" + o.id;
+    const usuarios = JSON.parse(localStorage.getItem("usuariosDB") || "[]");
+    const cliente = usuarios.find(u => String(u.correo || "").toLowerCase() === String(o.correo || "").toLowerCase());
+    const logo = "../../PeluAssets/Iconos/Logo.png";
     document.getElementById("modal-cuerpo").innerHTML = `
-      <p><b>Fecha:</b> ${esc(o.fecha)}</p>
-      <p><b>Cliente:</b> ${esc(o.cliente)} (${esc(o.correo)})</p>
-      <p><b>Estado:</b> ${esc(o.estado)}</p>
+      <p class="orden-fecha"><b>Fecha:</b> ${esc(o.fecha)}</p>
+      <div class="orden-resumen">
+        <div class="orden-productos">
+          ${o.items.map(i => {
+            const producto = productos.find(p => String(p.id) === String(i.productoId));
+            return `<div class="orden-producto">
+              <img src="${esc(producto?.imagen || logo)}" alt="${esc(nombreProducto(i))}" onerror="this.onerror=null;this.src='../../PeluAssets/Iconos/Logo.png'">
+              <div><strong>${esc(nombreProducto(i))}</strong><small>Cantidad: ${esc(i.cantidad)}</small></div>
+            </div>`;
+          }).join("")}
+          <span class="badge bg-${colorEstado[o.estado] || "secondary"}" id="estado-detalle">${esc(o.estado)}</span>
+        </div>
+        <div class="orden-cliente">
+          <div><small>Cliente</small><strong>${esc(cliente?.nombre || o.cliente)}</strong><small>${esc(o.correo)}</small></div>
+          <img src="${esc(cliente?.foto || logo)}" alt="Foto del cliente" onerror="this.onerror=null;this.src='../../PeluAssets/Iconos/Logo.png'">
+        </div>
+      </div>
       ${o.metodoPago ? `<p><b>Medio de Pago:</b> ${esc(o.metodoPago)}</p>` : ""}
       ${o.entrega ? `<p><b>Entrega:</b> ${esc(o.entrega)}</p>` : ""}
       <table class="table table-sm">
@@ -171,7 +188,27 @@ async function iniciarOrdenes() {
           <tr><th colspan="3" class="text-end">Total (IVA inc.)</th><th>${clp(total)}</th></tr>
         </tfoot>
       </table>`;
-    new bootstrap.Modal(document.getElementById("modal-detalle")).show();
+    const form = document.getElementById("form-estado");
+    if (form && tienePermiso("editar_estado_orden")) {
+      const selector = document.getElementById("estado-orden");
+      const mensaje = document.getElementById("mensaje-estado");
+      selector.value = o.estado;
+      mensaje.textContent = "";
+      form.onsubmit = e => {
+        e.preventDefault();
+        try {
+          const actualizada = actualizarEstadoOrden(o.id, selector.value);
+          const insignia = document.getElementById("estado-detalle");
+          insignia.textContent = actualizada.estado;
+          insignia.className = "badge bg-" + (colorEstado[actualizada.estado] || "secondary");
+          filtro.dispatchEvent(new Event("input"));
+          mensaje.textContent = "Estado actualizado correctamente.";
+        } catch (error) {
+          mensaje.textContent = error.message;
+        }
+      };
+    }
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("modal-detalle")).show();
   }
 
   tbody.addEventListener("click", e => {
@@ -189,6 +226,9 @@ async function iniciarOrdenes() {
   });
 
   pintar(ordenes);
+  window.addEventListener("storage", e => {
+    if (e.key === "ordenesDB") filtro.dispatchEvent(new Event("input"));
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {

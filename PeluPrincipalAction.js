@@ -101,10 +101,13 @@ function cargarUsuariosPredefinidos() {
     }
   ];
 
+  const clave = v => String(v || "").trim().toLowerCase();
+  usuarios = [...new Map(usuarios.map(u => [clave(u.correo), u])).values()];
   usuariosSemilla.forEach(base => {
-    const i = usuarios.findIndex(u => u.correo === base.correo);
-    if (i === -1) usuarios.push(base);
-    else usuarios[i] = { ...usuarios[i], rol: base.rol };
+    const id = clave(base.correo);
+    const i = usuarios.findIndex(u => u.semillaId === id || clave(u.correo) === id || (clave(u.nombre) === clave(base.nombre) && u.rol === base.rol));
+    if (i === -1) usuarios.push({...base, semillaId:id});
+    else usuarios[i] = {...usuarios[i], semillaId:id};
   });
 
   localStorage.setItem("usuariosDB", JSON.stringify(usuarios));
@@ -248,16 +251,16 @@ document.addEventListener("DOMContentLoaded", () => {
   if (usuarioActivo && contenedorBotones) {
     const enSubCarpeta = window.location.pathname.includes("/PeluPages/");
     const rutaPerfil = enSubCarpeta ? "../Principales/PeluUsuario.html" : "PeluPages/Principales/PeluUsuario.html";
-    const rutaRegistro = enSubCarpeta ? "../Principales/PeluCrearCuenta.html" : "PeluPages/Principales/PeluCrearCuenta.html";
+    const rutaReporte = enSubCarpeta ? "../Principales/PeluReporte.html" : "PeluPages/Principales/PeluReporte.html";
     
-    const esAdmin = usuarioActivo.rol === "admin" || usuarioActivo.nombre === "Jadeicent" || usuarioActivo.nombre === "shadow";
-    const esVendedor = usuarioActivo.rol === "vendedor" || usuarioActivo.nombre === "Pepe" || usuarioActivo.nombre === "Juja";
-    const nombreCorto = usuarioActivo.nombre ? usuarioActivo.nombre.split(' ')[0] : "Usuario";
+    const esAdmin = usuarioActivo.rol === "admin";
+    const esVendedor = usuarioActivo.rol === "vendedor";
+    const nombreCorto = usuarioActivo.nombre ? usuarioActivo.nombre.split(' ')[0].replace(/[&<>"\']/g, "") : "Usuario";
 
     if (esAdmin) {
       contenedorBotones.innerHTML = `
         <a href="${rutaPerfil}" class="btn btn-cafe-claro fs-5 me-2">${nombreCorto} | Admin |</a>
-        <a href="${rutaRegistro}" class="btn btn-warning fs-5 text-dark fw-bold" >Admin Registro</a>
+        <a href="${rutaReporte}" class="btn btn-warning fs-5 text-dark fw-bold" >Admin Reporte</a>
       `;
     } else if (esVendedor) {
       contenedorBotones.innerHTML = `
@@ -271,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Botón Flotante Vendedor
-  if (usuarioActivo && (usuarioActivo.rol === "vendedor" || usuarioActivo.nombre === "Pepe" || usuarioActivo.nombre === "Juja")) {
+  if (usuarioActivo && (usuarioActivo.rol === "vendedor")) {
     if (!document.getElementById("btn-lista-productos")) {
       const botonFlotante = document.createElement("div");
       botonFlotante.innerHTML = `
@@ -303,7 +306,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Botón Flotante Admin Pruebas
-  if (usuarioActivo && (usuarioActivo.rol === "admin" || usuarioActivo.nombre === "Jadeicent" || usuarioActivo.nombre === "shadow")) {
+  if (usuarioActivo && (usuarioActivo.rol === "admin")) {
     if (!document.getElementById("btn-panel-pruebas")) {
       const botonFlotante = document.createElement("div");
       botonFlotante.innerHTML = `

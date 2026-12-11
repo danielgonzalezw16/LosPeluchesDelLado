@@ -12,6 +12,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
         <script src="../../PeluJavas/PeluBusquedaGeneral.js" defer></script>
         <script src="../../PeluPrincipalAction.js" defer></script>
+        <script src="../../permisos.js"></script>
         <title>Sonic Plushes</title>
         <link rel="icon" type="image/x-icon" href="../../PeluAssets/Iconos/Logo - copia.ico">
 
@@ -109,9 +110,19 @@
                     <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe"  href="../Principales/PeluHistorial.html">Historial</a>
                 </li>
 
-                <!-- Opción 4: Usuario -->
+                <!-- Opción 4: Sucursales -->
                 <li class="nav-item">
                     <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe"  href="../Principales/PeluSucursales.html">Sucursales</a>
+                </li>
+
+                <li data-permiso="ver_ordenes" class="nav-item">
+                <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe" 
+                    href="PeluPages/Principales/PeluListaOrdenes.html">Órdenes</a>
+                </li>
+                
+                <li data-permiso="ver_productos" class="nav-item">
+                <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe" 
+                    href="PeluPages/Principales/PeluListaProductos.html">Lista de Productos</a>
                 </li>
 
             </ul>

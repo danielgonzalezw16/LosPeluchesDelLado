@@ -9,6 +9,7 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
         <script src="../../PeluJavas/PeluBusquedaGeneral.js" defer></script>
         <script src="../../PeluPrincipalAction.js" defer></script>
+        <script src="../../permisos.js"></script>
         <title>Pastel Ventas</title>
         <link rel="icon" type="image/x-icon" href="../../PeluAssets/Iconos/Logo - copia.ico">
         <script src="../../PeluJavas/PeluApis.js" defer></script>
@@ -114,6 +115,15 @@
                 <li class="nav-item">
                     <a class="nav-link active bg-white text-dark rounded-5 fs-6 fw-semibold text-uppercase text-pastel-cafe"   href="PeluSucursales.html">Sucursales</a>
                 </li>
+
+                <li data-permiso="ver_ordenes" class="nav-item">
+                    <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe" href="PeluListaOrdenes.html">Órdenes</a>
+                </li>
+
+                <li data-permiso="ver_productos" class="nav-item">
+                    <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe" href="PeluListaProductos.html">Lista de Productos</a>
+                </li>
+                
 
             </ul>
         <div class="formulario" style="margin-top: 50px; margin-bottom: 100px;">    

@@ -11,6 +11,7 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
         <script src="../../PeluJavas/PeluBusquedaGeneral.js" defer></script>
         <script src="../../PeluPrincipalAction.js" defer></script>
+        <script src="../../permisos.js"></script>
         <title>Registro</title>
         <link rel="icon" type="image/x-icon" href="../../PeluAssets/Iconos/Logo - copia.ico">
 <script src="../../PeluJavas/PeluApis.js" defer></script>
@@ -122,6 +123,16 @@
                 <!-- Opción 4: Sucursales -->
                 <li class="nav-item">
                     <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe"  href="PeluSucursales.html">Sucursales</a>
+                </li>
+
+                <li data-permiso="ver_ordenes" class="nav-item">
+                <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe" 
+                    href="PeluPages/Principales/PeluListaOrdenes.html">Órdenes</a>
+                </li>
+                
+                <li data-permiso="ver_productos" class="nav-item">
+                <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe" 
+                    href="PeluPages/Principales/PeluListaProductos.html">Lista de Productos</a>
                 </li>
 
             </ul>

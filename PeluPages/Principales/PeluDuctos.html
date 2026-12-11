@@ -11,6 +11,7 @@
         <script src="../../PeluJavas/datos.js"></script>
         <script src="../../PeluJavas/PeluBusquedaGeneral.js" defer></script>
         <script src="../../PeluPrincipalAction.js" defer></script>
+        <script src="../../permisos.js"></script>
         <title>Product Plushes</title>
         <link rel="icon" type="image/x-icon" href="../../PeluAssets/Iconos/Logo - copia.ico">
         <script src="../../PeluJavas/PeluApis.js" defer></script>
@@ -142,6 +143,16 @@
                 </li>
                 <li class="nav-item"><a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe"  href="PeluHistorial.html">Historial</a></li>
                 <li class="nav-item"><a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe"  href="PeluSucursales.html">Sucursales</a></li>
+                
+                <li data-permiso="ver_ordenes" class="nav-item">
+                <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe" 
+                    href="PeluPages/Principales/PeluListaOrdenes.html">Órdenes</a>
+                </li>
+                
+                <li data-permiso="ver_productos" class="nav-item">
+                <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe" 
+                    href="PeluPages/Principales/PeluListaProductos.html">Lista de Productos</a>
+                </li>
             </ul>
         </div>
 

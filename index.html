@@ -10,6 +10,7 @@
         <script src="PeluJavas/PeluNoticias.js" defer></script>
         <script src="PeluPrincipalAction.js" defer></script>
         <script src="permisos.js"></script>
+        <script src="PeluJavas/datos.js"></script>
         <title>Pastel Plushes</title>
         <link rel="icon" type="image/x-icon" href="PeluAssets/Iconos/Logo - copia.ico">
         <script src="PeluJavas/PeluApis.js" defer></script>
@@ -37,6 +38,48 @@
                 color: white;
                 cursor: pointer;
             }
+
+            .producto-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+            .producto-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
+            .btn-info-prod { background-color: #D7C4B7; color: #4e3629; font-weight: 600; }
+            .btn-info-prod:hover { background-color: #c4ae9d; color: #4e3629; }
+            .btn-add-cart { background-color: #4e3629; color: white; font-weight: 600; }
+            .btn-add-cart:hover { background-color: #3b281f; color: white; }
+            .admin-tab-btn { background-color: #f4ece6; color: #4e3629; border: 1px solid #D7C4B7; font-weight: 600; }
+            .admin-tab-btn.active { background-color: #4e3629 !important; color: #ffe2c7 !important; border-color: #4e3629 !important; }
+
+            /* Filtros (misma apariencia que en las páginas de categoría) */
+            .pc-filtros { background: rgba(215,196,183,.94); border-radius: 18px; padding: 14px; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+            .pc-borrar { display: block; width: 100%; background: none; border: 0; color: #4e3629; opacity: .75; font-weight: 700; padding: 6px 0 12px; cursor: pointer; }
+            .pc-borrar:hover { opacity: 1; }
+            .pc-grupo { background: #fff; border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+            .pc-grupo summary { list-style: none; cursor: pointer; padding: 14px 16px; font-weight: 700; color: #4e3629; display: flex; justify-content: space-between; align-items: center; }
+            .pc-grupo summary::-webkit-details-marker { display: none; }
+            .pc-grupo summary::after { content: ''; width: 9px; height: 9px; border-right: 2px solid #4e3629; border-bottom: 2px solid #4e3629; transform: rotate(-135deg); transition: transform .2s; margin-top: 4px; }
+            .pc-grupo:not([open]) summary::after { transform: rotate(45deg); margin-top: -4px; }
+            .pc-ops { padding: 0 8px 12px; }
+            .pc-op { display: flex; align-items: center; gap: 10px; padding: 6px 8px; color: #4e3629; cursor: pointer; }
+            .pc-op input { width: 20px; height: 20px; accent-color: #4e3629; cursor: pointer; }
+            .pc-op span:nth-of-type(1) { flex: 1; }
+            .pc-cont { font-size: .72rem; color: #8a7a6e; }
+            .pc-orden { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 18px; color: #4e3629; font-weight: 600; }
+            .pc-orden label { background: rgba(255,255,255,.8); padding: 4px 10px; border-radius: 10px; }
+            .pc-orden select { border: 1px solid #4e3629; border-radius: 10px; padding: 8px 14px; font-weight: 700; color: #4e3629; background: #fff; min-width: 190px; }
+            .pd-vacio { background: rgba(255,255,255,.9); border-radius: 14px; padding: 30px; text-align: center; color: #4e3629; font-weight: 700; }
+
+            /* Carrusel de 4 peluches por categoría */
+            .pd-carrusel { position: relative; }
+            .pd-flecha { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #4e3629; color: #ffe2c7; font-size: 28px; line-height: 1; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.25); transition: transform .2s, background .2s; }
+            .pd-flecha:hover { transform: translateY(-50%) scale(1.12); background: #3b281f; }
+            .pd-flecha.izq { left: -14px; }
+            .pd-flecha.der { right: -14px; }
+            .pd-sin-flechas .pd-flecha { display: none; }
+            .pd-info { text-align: center; margin-top: 14px; }
+            .pd-info span { display: inline-block; background: rgba(255,255,255,.85); color: #4e3629; font-weight: 700; font-size: .85rem; padding: 2px 14px; border-radius: 999px; }
+            .pd-fila.pd-an-d { animation: pd-der .35s ease; }
+            .pd-fila.pd-an-i { animation: pd-izq .35s ease; }
+            @keyframes pd-der { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+            @keyframes pd-izq { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
 
         </style>
 
@@ -172,7 +215,7 @@
                 
                 <li data-permiso="ver_productos" class="nav-item">
                 <a class="nav-link fs-6 fw-semibold text-uppercase text-pastel-cafe" 
-                    href="PeluPages/Principales/PeluListaProductos.html">Productos</a>
+                    href="PeluPages/Principales/PeluListaProductos.html">Lista de Productos</a>
                 </li>
             </ul>
             
@@ -198,6 +241,27 @@
             <div class="titulo" style="padding:10px 0 24px; font-family:'Candy Cake',sans-serif; letter-spacing: 25px;"><h1>Últimas Noticias</h1></div>
             <div id="noticias" data-tema="todas"></div>
         </section>
+
+        <div class="container-xxl my-5" id="contenedorCatalogo">
+            <div class="row g-4">
+                <div class="col-lg-3">
+                    <aside class="pc-filtros" id="pcBarra"></aside>
+                </div>
+                <div class="col-lg-9">
+                    <div class="pc-orden">
+                        <label for="pcOrden">Organizar por:</label>
+                        <select id="pcOrden">
+                            <option value="destacados">Destacados</option>
+                            <option value="menor">Precio: menor a mayor</option>
+                            <option value="mayor">Precio: mayor a menor</option>
+                            <option value="az">Nombre: A - Z</option>
+                        </select>
+                    </div>
+                    <!-- Se llena dinámicamente con JS -->
+                    <div id="catalogoCategorias"></div>
+                </div>
+            </div>
+        </div>
 
 
 
@@ -285,6 +349,301 @@
             </div>
 
         </footer>
+
+        <script>
+            // ==========================================================
+            // FILTROS + CARRUSEL (4 peluches por categoría)
+            // ==========================================================
+            const PD_POR_PAGINA = 4; // peluches visibles a la vez en cada categoría
+            const PD_RANGOS_PRECIO = [
+                { id: 'r1', texto: '$1 - $9.999',       min: 1,     max: 9999 },
+                { id: 'r2', texto: '$10.000 - $19.999', min: 10000, max: 19999 },
+                { id: 'r3', texto: '$20.000 - $29.999', min: 20000, max: 29999 },
+                { id: 'r4', texto: '$30.000+',          min: 30000, max: Infinity }
+            ];
+            const PD_MARCA_POR_DEFECTO = { Anime: 'JKAeluche', Sonic: 'SEGA', Snoopys: 'Snooparca', Pokemon: 'PokeOficial' };
+            const PD_ORDEN_MARCAS = ['Animeche', 'JKAeluche', 'PokeOficial', 'SEGA', 'DC', 'Snooparca'];
+            const pdFiltros = { precio: new Set(), categoria: new Set(), marca: new Set(), genero: new Set() };
+            const pdPaginas = {};          // página actual del carrusel de cada categoría
+            const pdGruposCerrados = new Set();
+            let pdOrden = 'destacados';
+
+            const pdEsc = s => String(s ?? '').replace(/[&<>"']/g, c => (
+                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+            ));
+
+            // Marca y género de cada producto (si no los trae guardados se deducen)
+            function pdExtra(p) {
+                const esJujutsu = /jujutsu/i.test(p.nombre);
+                return {
+                    marca: p.marca || (esJujutsu ? 'Animeche' : (PD_MARCA_POR_DEFECTO[p.categoria] || 'Pelusengan')),
+                    genero: p.genero || (esJujutsu ? 'Masculino' : '')
+                };
+            }
+
+            function pdProductos() {
+                return obtenerProductos().map(p => ({ ...p, ...pdExtra(p) }));
+            }
+
+            function pdCumple(p) {
+                if (pdFiltros.precio.size) {
+                    const ok = [...pdFiltros.precio].some(id => {
+                        const r = PD_RANGOS_PRECIO.find(x => x.id === id);
+                        return r && p.precio >= r.min && p.precio <= r.max;
+                    });
+                    if (!ok) return false;
+                }
+                if (pdFiltros.categoria.size && !pdFiltros.categoria.has(p.categoria)) return false;
+                if (pdFiltros.marca.size && !pdFiltros.marca.has(p.marca)) return false;
+                if (pdFiltros.genero.size && !pdFiltros.genero.has(p.genero)) return false;
+                return true;
+            }
+
+            function pdOrdenar(lista) {
+                const l = lista.slice();
+                if (pdOrden === 'menor') l.sort((a, b) => a.precio - b.precio);
+                else if (pdOrden === 'mayor') l.sort((a, b) => b.precio - a.precio);
+                else if (pdOrden === 'az') l.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+                return l;
+            }
+
+            function pdGrupo(titulo, clave, opciones) {
+                return `<details class="pc-grupo" data-det="${clave}" ${pdGruposCerrados.has(clave) ? '' : 'open'}><summary>${titulo}</summary><div class="pc-ops">
+                    ${opciones.map(o => `<label class="pc-op"><input type="checkbox" data-grupo="${clave}" value="${pdEsc(o.valor)}" ${pdFiltros[clave].has(o.valor) ? 'checked' : ''}>
+                        <span>${pdEsc(o.texto)}</span><span class="pc-cont">${o.n}</span></label>`).join('')}
+                </div></details>`;
+            }
+
+            function pdArmarBarra(productos, nombresCategorias) {
+                const barra = document.getElementById('pcBarra');
+                if (!barra) return;
+                const marcas = [...new Set(productos.map(p => p.marca))].sort((a, b) => {
+                    const ia = PD_ORDEN_MARCAS.indexOf(a), ib = PD_ORDEN_MARCAS.indexOf(b);
+                    if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+                    return a.localeCompare(b, 'es');
+                });
+                let html = `<button type="button" class="pc-borrar" id="pcBorrar">✕ Borrar todo</button>`;
+                html += pdGrupo('Precio', 'precio', PD_RANGOS_PRECIO.map(r => ({
+                    valor: r.id, texto: r.texto, n: productos.filter(p => p.precio >= r.min && p.precio <= r.max).length
+                })));
+                html += pdGrupo('Categoría', 'categoria', nombresCategorias
+                    .filter(c => productos.some(p => p.categoria === c))
+                    .map(c => ({ valor: c, texto: c, n: productos.filter(p => p.categoria === c).length })));
+                html += pdGrupo('Marca', 'marca', marcas.map(m => ({
+                    valor: m, texto: m, n: productos.filter(p => p.marca === m).length
+                })));
+                html += pdGrupo('Género', 'genero', ['Masculino', 'Femenino'].map(g => ({
+                    valor: g, texto: g, n: productos.filter(p => p.genero === g).length
+                })));
+                barra.innerHTML = html;
+            }
+
+            // Tarjeta de un producto (la misma de siempre)
+            function pdTarjeta(prod, esUsuarioAdmin) {
+                const imagenRuta = (prod.imagen || 'PeluAssets/Iconos/Logo.png')
+                .replace(/^\.\.\/\.\.\//, '');
+                const total = Number(prod.precio);
+                const neto = Math.round(total / 1.19);
+                const iva = total - neto;
+                const stockActual = Math.min(50, Math.max(0, Number(prod.stock !== undefined ? prod.stock : 50)));
+                const agotado = stockActual <= 0;
+
+                return `
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border-0 producto-card">
+                            <img src="${imagenRuta}" class="card-img-top p-3" alt="${prod.nombre}" style="height: 220px; object-fit: contain; ${agotado ? 'opacity: 0.55;' : ''}" onerror="this.src='PeluAssets/Iconos/Logo.png'">
+                            <div class="card-body d-flex flex-column text-center">
+                                <h6 class="card-title text-pastel-cafe fw-bold mb-1">${prod.nombre}</h6>
+                                ${prod.descripcion && prod.descripcion !== prod.nombre ? `<small class="text-muted mb-2">${prod.descripcion}</small>` : ''}
+                                <p class="card-text text-success fw-bold fs-5 mt-auto mb-0">$${total.toLocaleString('es-CL')}</p>
+                                <small class="text-muted d-block mb-1" style="font-size: 0.78rem;">
+                                    IVA incluido (Neto: $${neto.toLocaleString('es-CL')} + IVA: $${iva.toLocaleString('es-CL')})
+                                </small>
+                                <small class="fw-bold ${agotado ? 'text-danger' : 'text-secondary'} d-block mb-2" style="font-size: 0.8rem;">
+                                    ${agotado ? 'Agotado (0 disponibles)' : `Stock disponible: ${stockActual} / 50`}
+                                </small>
+                                <div class="d-flex justify-content-between gap-2 mt-2">
+                                    <a href="${prod.detalle ? 'PeluPages/Principales/' + prod.detalle : '#'}" class="btn btn-sm btn-info-prod w-50">Ver Info</a>
+                                    <button class="btn btn-sm btn-add-cart w-50" ${agotado ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''} onclick="agregarAlCarro('${prod.nombre.replace(/'/g, "\\'")}', ${total}, '${imagenRuta}')">
+                                        ${agotado ? 'Agotado' : 'Al Carro'}
+                                    </button>
+                                </div>
+                                ${esUsuarioAdmin ? `
+                                    <button class="btn btn-danger btn-sm mt-2 w-100 fw-bold" onclick="eliminarProductoAdmin(${prod.id})">
+                                        🗑️ Quitar (Admin)
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Productos de una categoría con los filtros y el orden aplicados
+            function pdListaCategoria(catNombre) {
+                return pdOrdenar(pdProductos().filter(p => p.categoria === catNombre && pdCumple(p)));
+            }
+
+            // Las 4 tarjetas que se ven en la página actual del carrusel
+            function pdFilaHtml(catNombre, lista) {
+                const paginas = Math.max(1, Math.ceil(lista.length / PD_POR_PAGINA));
+                if (!(pdPaginas[catNombre] >= 0) || pdPaginas[catNombre] >= paginas) pdPaginas[catNombre] = 0;
+                const pag = pdPaginas[catNombre];
+                const visibles = lista.slice(pag * PD_POR_PAGINA, pag * PD_POR_PAGINA + PD_POR_PAGINA);
+                return visibles.map(p => pdTarjeta(p, false)).join('');
+            }
+
+            function pdSeccionHtml(catNombre, catInfo, lista) {
+                const paginas = Math.max(1, Math.ceil(lista.length / PD_POR_PAGINA));
+                const fila = pdFilaHtml(catNombre, lista);
+                return `
+                    <section class="pd-categoria mb-5" data-cat="${pdEsc(catNombre)}">
+                        <div class="d-flex align-items-center gap-2 mb-4 border-bottom pb-2">
+                            ${catInfo && catInfo.imagen ? `<img src="${catInfo.imagen.replace(/^\.\.\/\.\.\//, '')}" alt="${catNombre}" style="width: 34px; height: 34px; object-fit: cover; border-radius: 50%;" onerror="this.style.display='none'">` : ''}
+                            <h2 class="text-pastel-cafe fw-bold m-0">${catNombre}</h2>
+                        </div>
+                        <div class="pd-carrusel ${paginas <= 1 ? 'pd-sin-flechas' : ''}">
+                            <button type="button" class="pd-flecha izq" data-dir="-1" aria-label="Peluches anteriores">‹</button>
+                            <div class="pd-fila row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3">${fila}</div>
+                            <button type="button" class="pd-flecha der" data-dir="1" aria-label="Peluches siguientes">›</button>
+                        </div>
+                        <div class="pd-info ${paginas <= 1 ? 'd-none' : ''}"><span>${pdPaginas[catNombre] + 1} / ${paginas}</span></div>
+                    </section>
+                `;
+            }
+
+            // Cambia de página el carrusel de una categoría (solo vuelve a pintar esa categoría)
+            function pdMover(seccion, dir) {
+                const catNombre = seccion.dataset.cat;
+                const lista = pdListaCategoria(catNombre);
+                const paginas = Math.max(1, Math.ceil(lista.length / PD_POR_PAGINA));
+                if (paginas <= 1) return;
+                pdPaginas[catNombre] = ((pdPaginas[catNombre] || 0) + dir + paginas) % paginas;
+                const fila = seccion.querySelector('.pd-fila');
+                fila.innerHTML = pdFilaHtml(catNombre, lista);
+                seccion.querySelector('.pd-info span').textContent = (pdPaginas[catNombre] + 1) + ' / ' + paginas;
+                fila.classList.remove('pd-an-d', 'pd-an-i');
+                void fila.offsetWidth; // reinicia la animación
+                fila.classList.add(dir > 0 ? 'pd-an-d' : 'pd-an-i');
+            }
+
+            // Pinta los filtros y todos los carruseles
+            function pdPintarCatalogo() {
+                const productos = pdProductos();
+                const categoriasObj = obtenerCategorias();
+                const contenedor = document.getElementById('catalogoCategorias');
+
+                // Combinar categorías registradas + cualquier categoría presente en productos
+                const nombresCategorias = [...new Set([
+                    ...categoriasObj.map(c => c.nombre),
+                    ...productos.map(p => p.categoria)
+                ])];
+
+                pdArmarBarra(productos, nombresCategorias);
+
+                let html = "";
+                nombresCategorias.forEach(catNombre => {
+                    const lista = pdListaCategoria(catNombre);
+                    if (lista.length > 0) {
+                        html += pdSeccionHtml(catNombre, categoriasObj.find(c => c.nombre === catNombre), lista);
+                    }
+                });
+
+                contenedor.innerHTML = html || `<div class="pd-vacio">No hay peluches con esos filtros.</div>`;
+            }
+
+            function pdVolverAlInicio() {
+                Object.keys(pdPaginas).forEach(k => delete pdPaginas[k]);
+                pdPintarCatalogo();
+            }
+
+            function pdIniciarEventos() {
+                const raiz = document.getElementById('contenedorCatalogo');
+                if (!raiz) return;
+
+                raiz.addEventListener('change', e => {
+                    const c = e.target.closest('input[data-grupo]');
+                    if (c) {
+                        const set = pdFiltros[c.dataset.grupo];
+                        if (c.checked) set.add(c.value); else set.delete(c.value);
+                        pdVolverAlInicio();
+                        return;
+                    }
+                    if (e.target.id === 'pcOrden') {
+                        pdOrden = e.target.value;
+                        pdVolverAlInicio();
+                    }
+                });
+
+                raiz.addEventListener('click', e => {
+                    if (e.target.closest('#pcBorrar')) {
+                        Object.values(pdFiltros).forEach(s => s.clear());
+                        pdVolverAlInicio();
+                        return;
+                    }
+                    const flecha = e.target.closest('.pd-flecha');
+                    if (flecha) pdMover(flecha.closest('.pd-categoria'), Number(flecha.dataset.dir));
+                });
+
+                // "toggle" no burbujea: se escucha en la fase de captura para recordar qué grupos cerró la persona
+                raiz.addEventListener('toggle', e => {
+                    const det = e.target.closest && e.target.closest('details[data-det]');
+                    if (!det) return;
+                    if (det.open) pdGruposCerrados.delete(det.dataset.det); else pdGruposCerrados.add(det.dataset.det);
+                }, true);
+            }
+
+            function renderizarCatalogo() {
+                pdPintarCatalogo();
+            }
+
+            function agregarAlCarro(nombre, precio, rutaImagen) {
+                const usuarioActivo = JSON.parse(localStorage.getItem('usuarioLogueado'));
+                
+                if (!usuarioActivo) {
+                    alert('Debes iniciar sesión para agregar productos al carro.');
+                    window.location.href = 'PeluPages/Principales/PeluIniciar.html';
+                    return;
+                }
+
+                const productos = obtenerProductos();
+                const prodCatalogo = productos.find(p => p.nombre === nombre);
+                const stockMax = prodCatalogo ? Math.min(50, Math.max(0, Number(prodCatalogo.stock))) : 50;
+
+                if (stockMax <= 0) {
+                    alert(`Lo sentimos, "${nombre}" está agotado.`);
+                    renderizarCatalogo();
+                    return;
+                }
+
+                const claveCarrito = `carritoPeluches_${usuarioActivo.correo}`;
+                const carrito = JSON.parse(localStorage.getItem(claveCarrito)) || [];
+                
+                const index = carrito.findIndex(prod => prod.nombre === nombre);
+                const cantidadActualEnCarro = index !== -1 ? (Number(carrito[index].cantidad) || 1) : 0;
+
+                if (cantidadActualEnCarro + 1 > stockMax) {
+                    alert(`No puedes agregar más unidades. Solo quedan ${stockMax} disponibles de "${nombre}".`);
+                    return;
+                }
+
+                if (index !== -1) {
+                    carrito[index].cantidad = cantidadActualEnCarro + 1;
+                } else {
+                    carrito.push({ nombre: nombre, precio: precio, imagen: rutaImagen, cantidad: 1, seleccionado: true });
+                }
+                
+                localStorage.setItem(claveCarrito, JSON.stringify(carrito));
+                alert(`¡Se añadió "${nombre}" al Carro Exitosamente!`);
+                if (typeof actualizarCampanaNotificaciones === "function") actualizarCampanaNotificaciones();
+                if (typeof actualizarBurbujaCarrito === "function") actualizarBurbujaCarrito();
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                pdIniciarEventos();
+                renderizarCatalogo();
+            });
+        </script>
 
     </body>
 

@@ -13,7 +13,7 @@ const PERMISOS = {
   ],
   vendedor: [
      "ver_productos", "ver_detalle_producto",
-    "ver_ordenes", "ver_detalle_orden"
+    "ver_ordenes", "ver_detalle_orden", "editar_estado_orden", "editar_perfil", "productos"
   ],
   invitado: [ // visitante sin sesión
     "productos", "ver_detalle_producto"
