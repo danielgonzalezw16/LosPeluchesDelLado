@@ -19,6 +19,19 @@ body{
 /* SECCIÓN MENÚ Y BUSQUEDA */
 /* ----------------------- */
 
+#caja-clima {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #2b2118; /* Ajusta a un color que contraste con el fondo de tu menú */
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  position: static;
+  z-index: 2;
+}
+
 .menu{
   display: grid;
   gap: 10px;

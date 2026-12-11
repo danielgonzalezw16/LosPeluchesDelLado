@@ -48,11 +48,36 @@ async function cargar(id, obtener) {
   }
 }
 
-// 1. Clima (Open-Meteo), La Florida
-cargar('caja-clima', async () => {
-  const d = await pedir('https://api.open-meteo.com/v1/forecast?latitude=-33.52&longitude=-70.60&current=temperature_2m&timezone=America%2FSantiago');
-  return [tarjeta('Clima en La Florida', d.current.temperature_2m + ' °C (Open-Meteo)', null, 'https://open-meteo.com')];
-});
+function iconoClima(code, isDay = 1) {
+  if (code === 0) return isDay ? '☀️' : '🌙';
+  if (code === 1 || code === 2) return isDay ? '🌤️' : '☁️';
+  if (code === 3) return '☁️';
+  if (code === 45 || code === 48) return '🌫️';
+  if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return '🌧️';
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return '❄️';
+  if ([95, 96, 99].includes(code)) return '⛈️';
+  return '🌡️';
+}
+
+async function actualizarClimaBarra() {
+  const el = document.getElementById('caja-clima');
+  if (!el) return;
+
+  try {
+    const url =
+      'https://api.open-meteo.com/v1/forecast?latitude=-33.52&longitude=-70.60&current=temperature_2m,weather_code,is_day&timezone=America/Santiago';
+    const res = await fetch(url);
+    const d = await res.json();
+
+    const grados = Math.round(d.current.temperature_2m);
+    const icono = iconoClima(d.current.weather_code, d.current.is_day);
+    el.textContent = `${icono} ${grados}°`;
+  } catch (err) {
+    console.error('Error clima:', err);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', actualizarClimaBarra);
 
 // 2. Pokémon (PokéAPI)
 cargar('caja-pokemon', () => Promise.all(['eevee', 'snorlax'].map(async nombre => {
