@@ -474,14 +474,179 @@ button.pelu-arrow{
 /*     FIN AREA FUENTES     */
 /*--------------------------*/
 
-footer{
+/* =========================================
+   ESTILOS DEL FOOTER (PASTEL PLUSHEs)
+   ========================================= */
+.site-footer {
   background-color: #D7C4B7;
-  color: #000000;
-  text-align: center;
-  padding: 15px;
+  color: #2C1E18;
   font-family: Arial, sans-serif;
-  font-size: 12px;
+  border-top: 3px solid #3B2820;
+  margin-top: auto;
 }
+
+
+/* Logo más grande a la izquierda */
+.footer-logo {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  line-height: 1.1;
+  font-weight: 800;
+  font-size: 2rem;
+  color: #3B2820;
+  letter-spacing: -0.5px;
+  margin-bottom: 100px;
+}
+
+.footer-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #3B2820;
+  margin-top: 10px;
+  max-width: 340px; /* Ajusta este valor para controlar hasta dónde llega el ancho */
+
+  /* Texto justificado para que quede cuadrado */
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Enlace dentro del encabezado "Productos" */
+.heading-link {
+  color: #3B2820;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.heading-link:hover {
+  color: #000000;
+  opacity: 0.8;
+}
+
+/* Títulos de columnas 2 y 3 con línea decorativa */
+.footer-heading {
+  font-size: 16px;
+  font-weight: 700;
+  color: #3B2820;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid rgba(59, 40, 32, 0.25);
+  display: inline-block;
+}
+
+/* Enlaces rápidos (Columna 2) */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: #2C1E18;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.footer-links a::before {
+  content: "› ";
+  color: #3B2820;
+  font-weight: bold;
+}
+
+.footer-links a:hover {
+  color: #000000;
+  transform: translateX(4px);
+}
+
+/* Contacto y Redes (Columna 3) */
+.footer-contact-info {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+}
+
+.footer-contact-info li {
+  margin-bottom: 6px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.social-btn {
+  background-color: #3B2820;
+  color: #F5EBE6;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.social-btn:hover {
+  background-color: #543A2F;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Barra inferior estilo Nintendo en Café Oscuro */
+.footer-bottom-bar {
+  background-color: #40271c;
+  color: #E6D8D0;
+  padding: 14px 0;
+  font-size: 12.5px;
+}
+
+.footer-bottom-bar a {
+  color: #E6D8D0;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-bottom-bar a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.region-badge {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.pastel-footer{
+  font-family: "Sniglet", system-ui;
+  font-weight: 800; /* Usa la versión ExtraBold para que se vea más gordita y tierna */
+  font-size: 2.2rem; /* Agrandar o achicar */
+  letter-spacing: 2px;
+
+  /* Relleno crema y borde */
+  color: rgb(255, 255, 255);
+  -webkit-text-stroke: 4px #715241;
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0px #4e3629;
+
+  margin-top: 20px;
+}
+
 /*     titulos     */
 
 .titulo {
