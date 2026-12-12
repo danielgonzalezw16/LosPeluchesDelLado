@@ -251,7 +251,7 @@ Para facilitar la evaluación de Pastel Plushes, el sistema cuenta con usuarios 
 
 ### 👤 Usuarios Predefinidos
 
-Las siguientes cuentas se inicializan automáticamente al ingresar al sitio por primera vez. Cada una dispone de los permisoscorrespondientes a su rol.
+Las siguientes cuentas se inicializan automáticamente al ingresar al sitio por primera vez. Cada una dispone de los permisos correspondientes a su rol.
 
 | Usuario | Correo electrónico | Contraseña | Rol |
 | :--- | :--- | :--- | :--- |
@@ -297,7 +297,7 @@ Para simular una compra exitosa, se puede utilizar otro número de 16 dígitos q
 La lógica de validación se encuentra implementada en
 `PeluPages/Principales/PeluVentas.html`.
 
-> [!IMPORTANT]
+> [!IMPORTANTE]
 > Las cuentas y tarjetas descritas en esta sección están destinadas exclusivamente a pruebas y demostraciones del Frontend.
 
 ## Pruebas
