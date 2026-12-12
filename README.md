@@ -245,11 +245,60 @@ Abrir `http://localhost:8000/` en el navegador. No es necesario instalar las dep
 
 Explorar el catálogo como invitado, crear una cuenta de prueba y recorrer el proceso de compra. Para las vistas de vendedor y administrador, consultar el [manual de usuario](manual_de_usuario.md), que documenta las cuentas de demostración.
 
-> Se recomienda usar exclusivamente datos ficticios en los formularios de registro y pago.
-> Tarjetas Existentes:
-> - 1111 1111 1111 1111: Saldo Insuficiente
-> - 2222 2222 2222 2222
-> - 3333 3333 3333 3333
+## 🧪 Cuentas y Datos de prueba
+
+Para facilitar la evaluación de Pastel Plushes, el sistema cuenta con usuarios predefinidos y tarjetas de prueba que permiten explorar las distintas funcionalidades.
+
+### 👤 Usuarios Predefinidos
+
+Las siguientes cuentas se inicializan automáticamente al ingresar al sitio por primera vez. Cada una dispone de los permisoscorrespondientes a su rol.
+
+| Usuario | Correo electrónico | Contraseña | Rol |
+| :--- | :--- | :--- | :--- |
+| sonic | `sonic.unleashed@sega.com` | `sonicgraciasporhacermesonreir` | Cliente |
+| Pepe | `pepe.aguilarc@gmail.com` | `pepito15` | Vendedor |
+| Juja | `juja.juja@juja.ju` | `jujaneitor` | Vendedor |
+| Jadeicent | `pastelss@plushe.cl` | `somosadmin` | Administrador |
+| shadow | `shadow.exe@sega.com` | `123456` | Administrador |
+
+Es posible iniciar sesión utilizando el nombre de usuario o el correo electrónico junto con su respectiva contraseña.
+
+#### Permisos Según Rol
+
+- **Cliente:** Explorar el catálogo, realizar compras, gestionar el carrito, consultar el historial y editar su perfil.
+- **Vendedor:** consultar el inventario de productos y gestionar las órdenes de compra.
+- **Administrador:** acceder a las herramientas de gestión, administrar usuarios, productos, órdenes y generar reportes de ventas.
+
+> [!NOTA]
+> Las cuentas se encuentran definidas en `PeluPrincipalAction.js`
+> Se almacenan mediante `localStorage`.
+> Si sus datos o contraseñas son modificados previamente, se conservarán los cambios en el navegador.
+
+### 💳 Tarjetas de Prueba
+
+El proceso de compra incorpora una simulación de pagos que permite comprobar el comportamiento del sistema frente a distintos escenarios de validación bancaria.
+Para reproducir los siguientes casos, se debe seleccionar **Débito** como tipo de tarjeta:
+
+| Número de tarjeta | Escenario | Resultado esperado |
+| :--- | :--- | :--- |
+| `1111 1111 1111 1111` | Saldo Insuficiente | ❌ Pago Rechazado |
+| `2222 2222 2222 2222` | Tarjeta Inexistente | ❌ Pago Rechazado |
+| `3333 3333 3333 3333` | Saldo Insuficiente | ❌ Pago Rechazado |
+
+#### Mensajes de Validación
+
+| Escenario | Mensaje mostrado por el sistema |
+| :--- | :--- |
+| Saldo Insuficiente | Saldo insuficiente en la tarjeta de débito. |
+| Tarjeta Inexistente | La tarjeta de débito ingresada no existe. |
+
+Para simular una compra exitosa, se puede utilizar otro número de 16 dígitos que cumpla con las validaciones del formulario y no corresponda a las tarjetas de rechazo indicadas anteriormente.
+
+La lógica de validación se encuentra implementada en
+`PeluPages/Principales/PeluVentas.html`.
+
+> [!IMPORTANT]
+> Las cuentas y tarjetas descritas en esta sección están destinadas exclusivamente a pruebas y demostraciones del Frontend.
 
 ## Pruebas
 
